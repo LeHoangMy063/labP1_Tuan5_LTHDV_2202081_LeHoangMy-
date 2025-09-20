@@ -1,0 +1,29 @@
+<%- include("../partials/header", { active: "products", title: "Sửa Sản Phẩm" }) %>
+
+<h2>Sửa Sản Phẩm</h2>
+
+<form action="/products/<%= product._id %>?_method=PUT" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Tên Sản Phẩm</label>
+    <input type="text" name="name" class="form-control" value="<%= product.name %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Giá</label>
+    <input type="number" name="price" class="form-control" value="<%= product.price %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Số Lượng</label>
+    <input type="number" name="quantity" class="form-control" value="<%= product.quantity %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nhà Cung Cấp</label>
+    <select name="supplierId" class="form-select" required>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= product.supplier.equals(s._id) ? "selected" : "" %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Cập Nhật</button>
+</form>
+
+<%- include("../partials/footer") %>

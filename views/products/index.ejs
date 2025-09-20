@@ -1,0 +1,36 @@
+<%- include("../partials/header", { active: "products", title: "Danh Sách Sản Phẩm" }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Danh Sách Sản Phẩm</h2>
+  <a href="/products/new" class="btn btn-primary btn-sm px-3">Thêm Sản Phẩm</a>
+</div>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Tên Sản Phẩm</th>
+      <th>Giá</th>
+      <th>Số Lượng</th>
+      <th>Nhà Cung Cấp</th>
+      <th>Hành Động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products.forEach(product => { %>
+      <tr>
+        <td><%= product.name %></td>
+        <td><%= product.price %></td>
+        <td><%= product.quantity %></td>
+        <td><%= product.supplier ? product.supplier.name : "N/A" %></td>
+        <td>
+          <a href="/products/<%= product._id %>/edit" class="btn btn-sm btn-warning">Sửa</a>
+          <form action="/products/<%= product._id %>?_method=DELETE" method="POST" style="display:inline-block;">
+            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include("../partials/footer") %>

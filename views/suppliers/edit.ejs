@@ -1,0 +1,21 @@
+<%- include("../partials/header", { active: "suppliers", title: "Sửa Nhà Cung Cấp" }) %>
+
+<h2>Sửa Nhà Cung Cấp</h2>
+
+<form action="/suppliers/<%= supplier._id %>?_method=PUT" method="POST">
+  <div class="mb-3">
+    <label class="form-label">Tên</label>
+    <input type="text" name="name" class="form-control" value="<%= supplier.name %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Địa Chỉ</label>
+    <input type="text" name="address" class="form-control" value="<%= supplier.address %>">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Điện Thoại</label>
+    <input type="text" name="phone" class="form-control" value="<%= supplier.phone %>">
+  </div>
+  <button type="submit" class="btn btn-success">Cập Nhật</button>
+</form>
+
+<%- include("../partials/footer") %>
